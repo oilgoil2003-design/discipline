@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="theme-color" content="#0b0d10" />
   <title>Discipline OS</title>
   <style>
     :root {
@@ -32,16 +33,20 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       background: var(--bg);
       color: var(--text);
       font-size: 13px;
-      height: 100dvh;
+      min-height: 100%;
+    }
+
+    body {
       display: flex;
+      height: 100vh;
       overflow: hidden;
     }
 
-    /* Боковая панель */
+    /* Боковая панель (ПК) */
     .sidebar {
       width: 215px;
       background: var(--sidebar);
@@ -115,6 +120,7 @@
       display: flex;
       flex-direction: column;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 16px 22px;
     }
 
@@ -130,14 +136,14 @@
     }
 
     .topbar h2 { font-size: 16px; font-weight: 600; }
-    .topbar-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .topbar-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
     .btn {
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 6px 12px;
-      border-radius: 6px;
+      padding: 7px 12px;
+      border-radius: 7px;
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
@@ -240,7 +246,7 @@
       border-radius: 7px;
       color: var(--text);
       padding: 8px 10px;
-      font-size: 12px;
+      font-size: 13px;
       resize: none;
       height: 58px;
       outline: none;
@@ -254,8 +260,8 @@
       background: var(--accent);
       color: #fff;
       border: none;
-      border-radius: 6px;
-      padding: 6px 12px;
+      border-radius: 7px;
+      padding: 7px 13px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -278,9 +284,9 @@
       background: transparent;
       border: none;
       color: var(--text);
-      font-size: 13px;
+      font-size: 14px;
       outline: none;
-      padding: 2px 4px;
+      padding: 4px;
     }
 
     .composer-bottom {
@@ -299,7 +305,7 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 5px;
-      padding: 3px 6px;
+      padding: 4px 6px;
       font-size: 12px;
       font-variant-numeric: tabular-nums;
       outline: none;
@@ -310,16 +316,16 @@
       border: 1px solid var(--border);
       color: var(--muted);
       border-radius: 4px;
-      padding: 2px 6px;
+      padding: 3px 6px;
       font-size: 11px;
       cursor: pointer;
     }
     .quick-time-btn:hover { color: var(--text); border-color: var(--muted); }
 
-    .color-picker { display: flex; align-items: center; gap: 6px; }
+    .color-picker { display: flex; align-items: center; gap: 8px; }
     .color-swatch {
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       border: 2px solid transparent;
       cursor: pointer;
@@ -349,7 +355,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 7px;
       background: var(--bg);
       border: 1px solid var(--border);
@@ -369,14 +375,14 @@
 
     .task-actions { display: flex; align-items: center; gap: 10px; }
     .cycle-color-btn {
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       border: none;
       cursor: pointer;
     }
     .del-btn {
-      background: none; border: none; color: var(--muted); cursor: pointer; font-size: 13px; padding: 2px 6px;
+      background: none; border: none; color: var(--muted); cursor: pointer; font-size: 14px; padding: 4px 6px;
     }
     .del-btn:hover { color: var(--red); }
 
@@ -393,8 +399,8 @@
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 6px 10px;
-      border-radius: 5px;
+      padding: 7px 11px;
+      border-radius: 6px;
       font-size: 12px;
       cursor: pointer;
     }
@@ -405,7 +411,7 @@
       gap: 8px;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 7px;
       padding: 6px;
     }
     .input-row input {
@@ -413,7 +419,7 @@
       background: transparent;
       border: none;
       color: var(--text);
-      font-size: 13px;
+      font-size: 14px;
       outline: none;
       padding: 0 6px;
     }
@@ -424,7 +430,7 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      min-height: 190px;
+      min-height: 180px;
       background: radial-gradient(circle at top, rgba(59,130,246,0.08), transparent 70%), var(--card);
     }
 
@@ -467,17 +473,17 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.68);
+      background: rgba(0,0,0,0.72);
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 60;
+      z-index: 100;
       padding: 16px;
     }
     .modal-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 18px;
       max-width: 440px;
       width: 100%;
@@ -487,9 +493,9 @@
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 8px 10px;
-      border-radius: 6px;
-      font-size: 12px;
+      padding: 9px 10px;
+      border-radius: 7px;
+      font-size: 13px;
       margin-top: 4px;
       margin-bottom: 10px;
       outline: none;
@@ -497,11 +503,37 @@
 
     .hidden { display: none !important; }
 
-    /* Мобильный режим (iPhone) — крупная и приподнятая нижняя панель */
+    /* Мобильный режим и PWA на iPhone */
     @media (max-width: 940px) {
-      body { flex-direction: column; }
+      body {
+        display: block;
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+      }
+
+      .main {
+        padding: calc(14px + env(safe-area-inset-top)) 14px calc(115px + env(safe-area-inset-bottom));
+        overflow: visible;
+      }
+
+      .topbar {
+        position: relative;
+        z-index: 10;
+        padding-top: 4px;
+        margin-bottom: 14px;
+      }
+
+      .topbar .btn {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
 
       .sidebar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
         width: 100%;
         flex-direction: row;
         justify-content: space-between;
@@ -509,11 +541,11 @@
         gap: 8px;
         border-right: none;
         border-top: 1px solid var(--border);
-        background: #12161f;
-        order: 2;
-        padding: 10px 12px calc(18px + env(safe-area-inset-bottom));
-        min-height: 76px;
-        z-index: 30;
+        background: rgba(17, 20, 26, 0.96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        padding: 10px 12px calc(16px + env(safe-area-inset-bottom));
+        z-index: 50;
       }
 
       .brand, .sidebar-footer { display: none; }
@@ -525,22 +557,17 @@
         align-items: center;
         gap: 4px;
         padding: 10px 6px;
-        min-height: 52px;
+        min-height: 54px;
         border-radius: 10px;
         font-size: 12px;
         font-weight: 600;
-        background: rgba(255,255,255,0.02);
+        background: rgba(255,255,255,0.03);
       }
 
       .nav-btn.active {
         background: var(--accent-dim);
         color: var(--accent);
-        box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.35);
-      }
-
-      .main {
-        order: 1;
-        padding: 12px 12px 20px;
+        box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.4);
       }
 
       .plan-grid, .extra-layout, .stats-two-col, .kpi-row {
@@ -626,7 +653,7 @@
 
           <div id="taskComposer" class="task-composer hidden">
             <div class="composer-top">
-              <input type="text" id="taskTextInput" placeholder="Название задачи... (Enter — сохранить, Esc — закрыть)"
+              <input type="text" id="taskTextInput" placeholder="Название задачи..."
                 onkeydown="if(event.key==='Enter') addTask(); if(event.key==='Escape') toggleComposer(false);" />
               <button class="btn primary" onclick="addTask()">Добавить</button>
               <button class="btn" onclick="toggleComposer(false)">✕</button>
@@ -682,7 +709,7 @@
           </div>
 
           <div id="runningExtraBox" class="hidden" style="margin-top: 8px;">
-            <button class="btn red" style="width: 100%; padding: 8px;" onclick="stopExtra()">Завершить и сохранить в сегодня</button>
+            <button class="btn red" style="width: 100%; padding: 10px;" onclick="stopExtra()">Завершить и сохранить в сегодня</button>
           </div>
         </div>
 
@@ -705,7 +732,7 @@
     <!-- ВКЛАДКА 3: СТАТИСТИКА -->
     <section id="tab-stats" class="hidden">
       <div class="topbar">
-        <h2>Статистика экстра-задач (<span id="statsAnchorLabel"></span>)</h2>
+        <h2>Статистика (<span id="statsAnchorLabel"></span>)</h2>
         <div class="topbar-actions">
           <button class="btn" onclick="openBackupModal()">☁️ Облако</button>
           <button class="btn active" data-period="day" onclick="setStatPeriod('day')">День</button>
@@ -901,6 +928,7 @@
     document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
     document.getElementById(`tab-${tabName}`).classList.remove('hidden');
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+    window.scrollTo({ top: 0, behavior: 'instant' });
     renderAll();
   }
 
