@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Discipline OS</title>
@@ -29,13 +29,14 @@
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       background: var(--bg);
       color: var(--text);
       font-size: 13px;
-      height: 100vh;
+      height: 100dvh;
       display: flex;
       overflow: hidden;
     }
@@ -105,6 +106,7 @@
       height: 7px;
       border-radius: 50%;
       background: var(--green);
+      flex-shrink: 0;
     }
 
     /* Рабочая область */
@@ -128,6 +130,7 @@
     }
 
     .topbar h2 { font-size: 16px; font-weight: 600; }
+    .topbar-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
     .btn {
       background: var(--card);
@@ -163,7 +166,7 @@
       font-size: 13px;
     }
 
-    /* Вкладка 1: План и увеличенный календарь */
+    /* Вкладка 1: План и календарь */
     .plan-grid {
       display: grid;
       grid-template-columns: 440px 1fr;
@@ -212,7 +215,6 @@
     }
     .cal-dot { width: 5px; height: 5px; border-radius: 50%; }
 
-    /* Детализация под календарём */
     .cal-details-box {
       margin-top: 14px;
       padding-top: 14px;
@@ -230,9 +232,7 @@
     .mini-stat-lbl { font-size: 11px; color: var(--muted); }
     .mini-stat-val { font-size: 14px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
 
-    .day-note-box {
-      margin-top: 10px;
-    }
+    .day-note-box { margin-top: 10px; }
     .day-note-box textarea {
       width: 100%;
       background: var(--bg);
@@ -247,7 +247,6 @@
     }
     .day-note-box textarea:focus { border-color: var(--accent); }
 
-    /* Кнопка + и скрываемая форма добавления задачи */
     .plus-task-btn {
       display: inline-flex;
       align-items: center;
@@ -256,13 +255,11 @@
       color: #fff;
       border: none;
       border-radius: 6px;
-      padding: 5px 11px;
+      padding: 6px 12px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.12s;
     }
-    .plus-task-btn:hover { opacity: 0.9; }
 
     .task-composer {
       background: var(--bg);
@@ -273,19 +270,9 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
-      animation: fadeIn 0.14s ease-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
-    .composer-top {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
+    .composer-top { display: flex; gap: 8px; align-items: center; }
     .composer-top input[type="text"] {
       flex: 1;
       background: transparent;
@@ -306,14 +293,7 @@
       border-top: 1px solid var(--border);
     }
 
-    .time-inline {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
+    .time-inline { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; flex-wrap: wrap; }
     .time-inline input[type="time"] {
       background: var(--card);
       border: 1px solid var(--border);
@@ -336,22 +316,16 @@
     }
     .quick-time-btn:hover { color: var(--text); border-color: var(--muted); }
 
-    .color-picker {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .color-picker { display: flex; align-items: center; gap: 6px; }
     .color-swatch {
-      width: 16px;
-      height: 16px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       border: 2px solid transparent;
       cursor: pointer;
     }
     .color-swatch.active { border-color: #fff; transform: scale(1.1); }
 
-    /* Прогресс-бар выполнения задач дня */
     .day-progress-wrap {
       margin-bottom: 12px;
       display: flex;
@@ -371,7 +345,6 @@
       transition: width 0.2s ease;
     }
 
-    /* Список задач */
     .task-row {
       display: flex;
       align-items: center;
@@ -394,16 +367,16 @@
     }
     .task-done { text-decoration: line-through; color: var(--muted); }
 
-    .task-actions { display: flex; align-items: center; gap: 8px; }
+    .task-actions { display: flex; align-items: center; gap: 10px; }
     .cycle-color-btn {
-      width: 12px;
-      height: 12px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       border: none;
       cursor: pointer;
     }
     .del-btn {
-      background: none; border: none; color: var(--muted); cursor: pointer; font-size: 12px; padding: 2px 5px;
+      background: none; border: none; color: var(--muted); cursor: pointer; font-size: 13px; padding: 2px 6px;
     }
     .del-btn:hover { color: var(--red); }
 
@@ -415,17 +388,12 @@
       margin-bottom: 16px;
     }
 
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .preset-chip {
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 5px 10px;
+      padding: 6px 10px;
       border-radius: 5px;
       font-size: 12px;
       cursor: pointer;
@@ -460,13 +428,7 @@
       background: radial-gradient(circle at top, rgba(59,130,246,0.08), transparent 70%), var(--card);
     }
 
-    .now-clock {
-      font-size: 12px;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      margin-bottom: 6px;
-    }
-
+    .now-clock { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; margin-bottom: 6px; }
     .big-clock {
       font-size: 46px;
       font-weight: 700;
@@ -476,12 +438,7 @@
       line-height: 1.1;
     }
     .big-clock.running { color: var(--green); }
-
-    .clock-sub {
-      margin-top: 8px;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .clock-sub { margin-top: 8px; font-size: 12px; color: var(--muted); }
 
     /* Вкладка 3: Статистика */
     .kpi-row {
@@ -499,27 +456,22 @@
     .kpi-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
     .kpi-value { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
 
-    .stats-two-col {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 16px;
-    }
-
+    .stats-two-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
     .bar-item { margin-bottom: 12px; }
     .bar-item:last-child { margin-bottom: 0; }
     .bar-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
     .bar-track { height: 6px; background: var(--bg); border-radius: 4px; overflow: hidden; }
     .bar-fill { height: 100%; background: var(--accent); border-radius: 4px; }
 
-    /* Модальное окно бэкапа / синхронизации */
+    /* Модальное окно */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.65);
+      background: rgba(0,0,0,0.68);
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 50;
+      z-index: 60;
       padding: 16px;
     }
     .modal-card {
@@ -535,7 +487,7 @@
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 7px 10px;
+      padding: 8px 10px;
       border-radius: 6px;
       font-size: 12px;
       margin-top: 4px;
@@ -545,21 +497,59 @@
 
     .hidden { display: none !important; }
 
+    /* Мобильный режим (iPhone) — крупная и приподнятая нижняя панель */
     @media (max-width: 940px) {
       body { flex-direction: column; }
+
       .sidebar {
         width: 100%;
         flex-direction: row;
-        justify-content: space-around;
+        justify-content: space-between;
+        align-items: stretch;
+        gap: 8px;
         border-right: none;
         border-top: 1px solid var(--border);
+        background: #12161f;
         order: 2;
-        padding: 6px;
+        padding: 10px 12px calc(18px + env(safe-area-inset-bottom));
+        min-height: 76px;
+        z-index: 30;
       }
+
       .brand, .sidebar-footer { display: none; }
-      .nav-btn { justify-content: center; padding: 8px 4px; font-size: 12px; }
-      .main { order: 1; padding: 12px; }
-      .plan-grid, .extra-layout, .stats-two-col, .kpi-row { grid-template-columns: 1fr; }
+
+      .nav-btn {
+        flex: 1;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+        padding: 10px 6px;
+        min-height: 52px;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 600;
+        background: rgba(255,255,255,0.02);
+      }
+
+      .nav-btn.active {
+        background: var(--accent-dim);
+        color: var(--accent);
+        box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.35);
+      }
+
+      .main {
+        order: 1;
+        padding: 12px 12px 20px;
+      }
+
+      .plan-grid, .extra-layout, .stats-two-col, .kpi-row {
+        grid-template-columns: 1fr;
+      }
+
+      .cal-cell {
+        height: 44px;
+      }
     }
   </style>
 </head>
@@ -570,9 +560,9 @@
       <span>DISCIPLINE</span>
       <span id="liveMiniTimer" style="font-size: 11px; color: var(--green); font-variant-numeric: tabular-nums;"></span>
     </div>
-    <button class="nav-btn active" data-tab="plan" onclick="switchTab('plan')">📅 План и задачи</button>
-    <button class="nav-btn" data-tab="extra" onclick="switchTab('extra')">⏱ Экстра-таймер</button>
-    <button class="nav-btn" data-tab="stats" onclick="switchTab('stats')">📊 Статистика</button>
+    <button class="nav-btn active" data-tab="plan" onclick="switchTab('plan')"><span>📅</span><span>План</span></button>
+    <button class="nav-btn" data-tab="extra" onclick="switchTab('extra')"><span>⏱</span><span>Таймер</span></button>
+    <button class="nav-btn" data-tab="stats" onclick="switchTab('stats')"><span>📊</span><span>Статистика</span></button>
 
     <div class="sidebar-footer">
       <div class="sync-badge">
@@ -590,17 +580,17 @@
     <section id="tab-plan">
       <div class="topbar">
         <h2 id="planHeaderTitle">План на сегодня</h2>
-        <div style="display: flex; gap: 6px;">
+        <div class="topbar-actions">
+          <button class="btn" onclick="openBackupModal()">☁️ Облако</button>
           <button id="toggleCalBtn" class="btn active" onclick="toggleCalendarMode()">Месяц + День</button>
         </div>
       </div>
 
       <div id="planGrid" class="plan-grid">
-        <!-- Увеличенный календарь с деталями дня -->
         <div id="calendarPanel" class="panel">
           <div class="panel-head">
             <button class="btn" onclick="changeMonth(-1)">←</button>
-            <span id="monthLabel" style="cursor: pointer;" onclick="jumpToToday()" title="Нажмите, чтобы вернуться в текущий месяц"></span>
+            <span id="monthLabel" style="cursor: pointer;" onclick="jumpToToday()" title="Текущий месяц"></span>
             <button class="btn" onclick="changeMonth(1)">→</button>
           </div>
           <div class="cal-grid" id="calGrid"></div>
@@ -615,7 +605,7 @@
               <div class="mini-stat-val" id="calExtraTime" style="color: var(--green);">0 мин</div>
             </div>
             <div class="mini-stat">
-              <div class="mini-stat-lbl">Продуктивность</div>
+              <div class="mini-stat-lbl">Выполнение</div>
               <div class="mini-stat-val" id="calPct" style="color: var(--accent);">0%</div>
             </div>
           </div>
@@ -625,7 +615,6 @@
           </div>
         </div>
 
-        <!-- Плашка задач со сворачиваемым полем ввода -->
         <div class="panel">
           <div class="panel-head">
             <div style="display: flex; align-items: center; gap: 8px;">
@@ -635,7 +624,6 @@
             <button class="plus-task-btn" id="openComposerBtn" onclick="toggleComposer()">+ Задача</button>
           </div>
 
-          <!-- Скрываемая форма добавления задачи -->
           <div id="taskComposer" class="task-composer hidden">
             <div class="composer-top">
               <input type="text" id="taskTextInput" placeholder="Название задачи... (Enter — сохранить, Esc — закрыть)"
@@ -656,7 +644,6 @@
             </div>
           </div>
 
-          <!-- Полоса прогресса дня -->
           <div class="day-progress-wrap" id="dayProgressWrap">
             <div class="day-progress-bar">
               <div class="day-progress-fill" id="dayProgressFill" style="width: 0%;"></div>
@@ -673,6 +660,9 @@
     <section id="tab-extra" class="hidden">
       <div class="topbar">
         <h2>Экстра-задачи — <span id="todayBadge" style="color: var(--green); font-weight: 500; font-size: 13px;"></span></h2>
+        <div class="topbar-actions">
+          <button class="btn" onclick="openBackupModal()">☁️ Облако</button>
+        </div>
       </div>
 
       <div class="extra-layout">
@@ -716,7 +706,8 @@
     <section id="tab-stats" class="hidden">
       <div class="topbar">
         <h2>Статистика экстра-задач (<span id="statsAnchorLabel"></span>)</h2>
-        <div style="display: flex; gap: 6px;">
+        <div class="topbar-actions">
+          <button class="btn" onclick="openBackupModal()">☁️ Облако</button>
           <button class="btn active" data-period="day" onclick="setStatPeriod('day')">День</button>
           <button class="btn" data-period="month" onclick="setStatPeriod('month')">Месяц</button>
           <button class="btn" data-period="year" onclick="setStatPeriod('year')">Год</button>
@@ -756,25 +747,24 @@
   <div id="backupModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeBackupModal()">
     <div class="modal-card">
       <div class="panel-head">
-        <span>Сохранение и синхронизация</span>
+        <span>Сохранение и облако</span>
         <button class="del-btn" onclick="closeBackupModal()">✕</button>
       </div>
       <p style="color: var(--muted); font-size: 12px; margin-bottom: 12px; line-height: 1.4;">
-        Все данные автоматически пишутся на диск в хранилище браузера и <strong>не сбрасываются после перезагрузки ПК</strong>. Для переноса или резервной копии используй JSON-файл ниже:
+        Данные сохраняются на устройстве и синхронизируются через Supabase между ПК и iPhone.
       </p>
       <div style="display: flex; gap: 8px; margin-bottom: 14px;">
-        <button class="btn primary" style="flex: 1;" onclick="exportJSON()">Скачать бэкап (.json)</button>
+        <button class="btn primary" style="flex: 1;" onclick="exportJSON()">Скачать (.json)</button>
         <label class="btn" style="flex: 1; text-align: center; cursor: pointer;">
           Загрузить (.json)
           <input type="file" accept=".json" style="display: none;" onchange="importJSON(event)" />
         </label>
       </div>
       <div style="border-top: 1px solid var(--border); padding-top: 12px;">
-        <div style="font-weight: 600; font-size: 12px; margin-bottom: 4px;">Облачная синхронизация ПК ↔ iPhone (Supabase REST)</div>
-        <div style="color: var(--muted); font-size: 11px; margin-bottom: 8px;">Необязательно: вставь URL и anon-ключ проекта Supabase, чтобы данные синхронизировались между устройствами.</div>
+        <div style="font-weight: 600; font-size: 12px; margin-bottom: 4px;">Supabase (синхронизация в реальном времени)</div>
         <input type="text" id="sbUrlInput" placeholder="https://xxxx.supabase.co" />
         <input type="text" id="sbKeyInput" placeholder="Supabase anon public key" />
-        <button class="btn green" style="width: 100%;" onclick="saveCloudConfig()">Сохранить настройки облака</button>
+        <button class="btn green" style="width: 100%;" onclick="saveCloudConfig()">Сохранить и подключить</button>
       </div>
     </div>
   </div>
@@ -788,7 +778,6 @@
     { name: 'red', hex: '#ef4444' }
   ];
 
-  // Миграция из старых ключей, если были данные
   const savedRaw = localStorage.getItem('discipline_os_v4')
     || localStorage.getItem('discipline_os_v3')
     || localStorage.getItem('discipline_os_v2');
@@ -1083,7 +1072,6 @@
     `).join('');
   }
 
-  // Экстра-задачи: строго реальный сегодняшний день
   function selectPreset(name) {
     document.getElementById('extraNameInput').value = name;
   }
@@ -1188,7 +1176,7 @@
 
   function setStatPeriod(p) {
     statPeriod = p;
-    document.querySelectorAll('#tab-stats .topbar .btn').forEach(b => {
+    document.querySelectorAll('#tab-stats .topbar .btn[data-period]').forEach(b => {
       b.classList.toggle('active', b.dataset.period === p);
     });
     renderStats();
@@ -1251,7 +1239,6 @@
     }
   }
 
-  // Бэкап и настройки облака
   function openBackupModal() {
     document.getElementById('backupModal').classList.remove('hidden');
     if (cloudCfg) {
@@ -1300,6 +1287,7 @@
     cloudCfg = { url, key };
     localStorage.setItem('discipline_cloud_cfg', JSON.stringify(cloudCfg));
     pullFromCloud();
+    initRealtimeSync();
     closeBackupModal();
   }
 
@@ -1314,7 +1302,14 @@
   updateTimerUI();
   renderAll();
   pullFromCloud();
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      pullFromCloud();
+    }
+  });
 </script>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   let sbClient = null;
@@ -1347,12 +1342,6 @@
       )
       .subscribe();
   }
-
-  const _origSaveCloudConfig = saveCloudConfig;
-  saveCloudConfig = function () {
-    _origSaveCloudConfig();
-    initRealtimeSync();
-  };
 
   initRealtimeSync();
 </script>
